@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simple Todo App</title>
+  <title>Modern Todo App</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <main class="app-shell">
     <div class="header-row">
-      <h1>Todo List</h1>
+      <div>
+        <p class="eyebrow">Daily focus</p>
+        <h1>Todo List</h1>
+        <p class="app-subtitle">Organize your day with smooth motion, crisp spacing, and calming colors.</p>
+      </div>
       <div class="theme-toggle">
         <button id="theme-toggle" type="button" aria-pressed="false">
           Switch to dark theme
@@ -21,11 +25,13 @@
       <input
         id="todo-input"
         type="text"
-        placeholder="Add a new todo"
+        placeholder="Add a new task"
         aria-label="Add a new todo"
       />
-      <button type="submit">Add</button>
+      <button type="submit">Add task</button>
     </form>
+
+    <div id="todo-summary" class="todo-summary" aria-live="polite"></div>
 
     <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
   </main>

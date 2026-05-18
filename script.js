@@ -1,6 +1,43 @@
 const todoForm = document.getElementById('todo-form');
 const todoInput = document.getElementById('todo-input');
 const todoList = document.getElementById('todo-list');
+const themeToggle = document.getElementById('theme-toggle');
+const THEME_KEY = 'todo-app-theme';
+const DEFAULT_THEME = 'light';
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.body.classList.toggle('dark-theme', isDark);
+
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(isDark));
+    themeToggle.textContent = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+  }
+}
+
+function getStoredTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Ignore storage errors in private mode.
+  }
+}
+
+function toggleTheme() {
+  const nextTheme = document.body.classList.contains('dark-theme') ? 'light' : 'dark';
+  applyTheme(nextTheme);
+  storeTheme(nextTheme);
+}
+
+themeToggle?.addEventListener('click', toggleTheme);
 
 function createTodoItem(text) {
   const listItem = document.createElement('li');
@@ -71,3 +108,6 @@ todoForm.addEventListener('submit', (event) => {
 });
 
 updateEmptyState();
+
+const storedTheme = getStoredTheme();
+applyTheme(storedTheme || DEFAULT_THEME);
